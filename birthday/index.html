@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Khalil ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rm-blue: #001f5b;
+            --rm-gold: #d4af37;
+            --deep-love: #ff4d6d;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffcbd1 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .calligraphy { font-family: 'Dancing Script', cursive; color: var(--rm-blue); text-align: center; }
+
+        .screen { display: none; flex-direction: column; align-items: center; z-index: 10; width: 95%; max-width: 500px; padding: 20px; box-sizing: border-box; }
+        .active { display: flex; animation: fadeIn 1s ease-in-out; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        .cake-container {
+            position: relative; 
+            width: 240px; height: 240px; /* Nice small size to keep UI clean */
+            margin: 15px auto; 
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background: white; padding: 8px;
+        }
+
+        .cake-img { width: 100%; height: 100%; border-radius: 10px; object-fit: cover; }
+
+        .btn-kiko {
+            margin-top: 15px; padding: 12px 30px; border: none;
+            background: var(--rm-blue); color: white; border-radius: 50px;
+            font-size: 1rem; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 31, 91, 0.3);
+            text-transform: uppercase; letter-spacing: 1px;
+            z-index: 100;
+        }
+        .btn-kiko:hover { transform: scale(1.05); background: #002d7c; }
+
+        /* --- HEARTS EVERYWHERE --- */
+        .heart { 
+            position: absolute; 
+            color: var(--deep-love); 
+            pointer-events: none; 
+            z-index: 1;
+            animation: floatUp linear forwards; 
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.3) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- THE BEAUTIFUL LETTER --- */
+        .letter-box { 
+            background: #fffcf2; 
+            padding: 30px; 
+            border-radius: 5px; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1); 
+            display: none; 
+            border-left: 8px solid var(--rm-blue); 
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: left;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .letter-box p { margin-bottom: 15px; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <audio id="bdayMusic" loop><source src="birthday_song.mp3" type="audio/mpeg"></audio>
+
+    <div id="main">
+        <div id="screen1" class="screen active">
+            <h1 style="font-size: 80px; margin: 0;">🌙</h1>
+            <p class="calligraphy" style="font-size: 1.8rem;">"Even with the distance, <br>my heart is always with you."</p>
+            <button class="btn-kiko" onclick="next(2)">I made something for u</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <h2 id="title" class="calligraphy" style="font-size: 2rem; margin: 0;">Make a wish, Khalil...</h2>
+            
+            <div class="cake-container">
+                <img id="cakeImage" src="cake_on.jpg" class="cake-img">
+            </div>
+
+            <button id="blowBtn" class="btn-kiko" onclick="souffle()">💨 Soufflé</button>
+            
+            <div id="afterBlow" style="display:none; margin-top: 10px; text-align:center;">
+                <h1 class="calligraphy" style="font-size: 2.2rem; margin: 0;">Happy Birthday Khalil! 🎉</h1>
+                <h2 class="calligraphy" style="font-size: 1.5rem; color: var(--rm-gold); margin: 5px 0;">Hala Madrid! 👑</h2>
+                <button class="btn-kiko" onclick="next(3)">The messenger bird...</button>
+            </div>
+        </div>
+
+        <div id="screen3" class="screen">
+            <div id="bird" style="font-size: 70px; cursor:pointer;" onclick="openLetter()">🕊️<br>📨</div>
+            
+            <div id="finalLetter" class="letter-box">
+                <h2 class="calligraphy" style="font-size: 2.2rem; margin-top: 0; text-align: left;">My love, Khalil,</h2>
+                
+                <p>On your birthday, I just want to pause everything and tell you what you truly mean to me… not just in simple words, but from the deepest place in my heart.</p>
+                
+                <p>You are not just someone I love… you are my safe place, my calm in the chaos, my home in a world that sometimes feels too heavy. With you, I don’t have to pretend, I don’t have to be strong all the time… I can just be me. And that feeling… is everything.</p>
+                
+                <p>You came into my life so gently, but you changed it in the most powerful way. You made love feel soft, safe, and real. You made me understand that home is not a place… it’s a person. And for me, that person will always be you.</p>
+                
+                <p>I love the way you care, the way you listen, the way you hold my heart without even realizing how precious you are. You are my peace, my happiness, my comfort… my everything.</p>
+                
+                <p>On your birthday, I don’t just celebrate the day you were born… I celebrate the day my life found its meaning through you.</p>
+                
+                <p>I promise to stand by you, to love you in your highs and lows, to be your safe place just like you are mine.</p>
+                
+                <p style="font-weight: 600;">Happy birthday, my love… my home, my heart, my Khalil. ❤️</p>
+                
+                <p style="text-align: right;" class="calligraphy">— Moon 🌙</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bdayMusic');
+
+        function next(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + n).classList.add('active');
+        }
+
+        function souffle() {
+            document.getElementById('cakeImage').src = "cake_off.jpg";
+            document.getElementById('blowBtn').style.display = 'none';
+            document.getElementById('title').style.display = 'none';
+            music.play();
+            document.getElementById('afterBlow').style.display = 'block';
+            
+            // Start hearts everywhere
+            setInterval(spawnHeart, 200); 
+        }
+
+        function spawnHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            h.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }
+
+        function openLetter() {
+            document.getElementById('bird').style.display = 'none';
+            document.getElementById('finalLetter').style.display = 'block';
+            document.getElementById('finalLetter').style.animation = 'fadeIn 1.5s forwards';
+        }
+    </script>
+</body>
+</html>
